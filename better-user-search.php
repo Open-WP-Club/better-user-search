@@ -2,6 +2,7 @@
 
 /**
  * Plugin Name: Better User Search
+ * Tested up to: 7.1.4
  * Plugin URI: https://github.com/MrGKanev/better-user-search
  * Description: Improves the search for users in the backend significantly: Search for first name, last, email and much more of users instead of only nicename.
  * Version:                 2.0.0
@@ -11,7 +12,7 @@
  * Requires at least:       6.4
  * Requires PHP:            7.4
  * WC requires at least:    3.1
- * WC tested up to:         9.1.2
+ * WC tested up to:         11.2.2
 
 /**
  * This plugin is based on David Stöckl's Improved User Search in Backend plugin and Dale Higgs's Better User Search.
