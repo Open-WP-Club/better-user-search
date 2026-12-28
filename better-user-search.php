@@ -9,8 +9,8 @@
  * Author:                  Gabriel Kanev
  * Author URI:              https://gkanev.com
  * License:                 MIT
- * Requires at least:       6.4
- * Requires PHP:            7.4
+ * Requires at least:       6.8
+ * Requires PHP:            8.2
  * WC requires at least:    3.1
  * WC tested up to:         11.2.2
 
@@ -20,6 +20,8 @@
  *
  * Author: David Stöckl - http://www.blackbam.at/
  * Author: Dale Higgs - http://dale3h.com
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: better-user-search
  */
 
 /**
