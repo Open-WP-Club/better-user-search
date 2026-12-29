@@ -115,6 +115,15 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 
 			// Register our setting so that it's automatically managed
 			register_setting( 'bu-search-settings', 'bu_search_meta_keys', array( 'sanitize_callback' => array( $this, 'sanitize_meta_keys' ) ) );
+			register_setting(
+				'bu-search-settings',
+				'bu_search_keep_data',
+				array(
+					'type'              => 'string',
+					'default'           => 'no',
+					'sanitize_callback' => static fn( $value ) => 'yes' === $value ? 'yes' : 'no',
+				)
+			);
 		}
 
 		public function sanitize_meta_keys( $keys ) {
@@ -172,6 +181,16 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 								/* translators: %s: URL of the Users page */
 								echo wp_kses_post( sprintf( __( 'Use this list to configure which meta fields are searchable on the <a href="%s">Users</a> page.', 'better-user-search' ), esc_url( admin_url( 'users.php' ) ) ) );
 								?></p>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Uninstall', 'better-user-search' ); ?></th>
+							<td>
+								<label>
+									<input type="checkbox" name="bu_search_keep_data" value="yes" <?php checked( 'yes', get_option( 'bu_search_keep_data' ) ); ?> />
+									<?php esc_html_e( 'Keep data when the plugin is deleted', 'better-user-search' ); ?>
+								</label>
+								<p class="description"><?php esc_html_e( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'better-user-search' ); ?></p>
 							</td>
 						</tr>
 					</table>
