@@ -5,7 +5,7 @@
  * Tested up to: 7.1.4
  * Plugin URI: https://github.com/MrGKanev/better-user-search
  * Description: Improves the search for users in the backend significantly: Search for first name, last, email and much more of users instead of only nicename.
- * Version:                 2.1.0
+ * Version:                 2.2.0
  * Author:                  Gabriel Kanev
  * Author URI:              https://gkanev.com
  * License:                 MIT
@@ -43,7 +43,7 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 	// This is where the magic happens!
 	class Better_User_Search {
 		// Plugin version
-		public static $version = '2.1.0';
+		public static $version = '2.2.0';
 
 		// Instance of the class
 		protected static $instance;
