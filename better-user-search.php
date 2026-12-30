@@ -174,18 +174,13 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 							<th scope="row"><?php esc_html_e( 'Searchable Meta Fields', 'better-user-search' ); ?></th>
 							<td>
 								<select data-placeholder="<?php esc_attr_e( 'Choose some meta fields...', 'better-user-search' ); ?>" name="bu_search_meta_keys[]" multiple class="chosen-select">
-									<?php
-									foreach ( $all_meta_keys as $meta_key ) :
-										?>
-										<option<?php selected( in_array( $meta_key, $meta_keys ), true ); ?>><?php echo esc_html( $meta_key ); ?></option><?php endforeach ?>
+									<?php foreach ( $all_meta_keys as $meta_key ) : ?><option<?php selected( in_array( $meta_key, $meta_keys ), true ); ?>><?php echo esc_html( $meta_key ); ?></option><?php endforeach ?>
 								</select>
 								<p><a class="chosen-select-all button" href="#"><?php esc_html_e( 'Select all', 'better-user-search' ); ?></a> <a class="chosen-select-none button" href="#"><?php esc_html_e( 'Select none', 'better-user-search' ); ?></a></p>
-								<p class="description">
-								<?php
+								<p class="description"><?php
 								/* translators: %s: URL of the Users page */
 								echo wp_kses_post( sprintf( __( 'Use this list to configure which meta fields are searchable on the <a href="%s">Users</a> page.', 'better-user-search' ), esc_url( admin_url( 'users.php' ) ) ) );
-								?>
-								</p>
+								?></p>
 							</td>
 						</tr>
 						<tr>
