@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="better-user-search.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="better-user-search.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound" signature="12f022c2cf4388ecfd5f2d3096184afe55987e76"/>
+<violation file="better-user-search.php" sniff="WordPress.PHP.StrictInArray.MissingTrueStrict" signature="12f022c2cf4388ecfd5f2d3096184afe55987e76"/>
+<violation file="better-user-search.php" sniff="WordPress.PHP.StrictInArray.MissingTrueStrict" signature="804a301d41da0ce559ee0e4298f6fbe73bd56bfd"/>
+</phpcs-baseline>
+
