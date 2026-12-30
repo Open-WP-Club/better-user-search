@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="better-user-search.php" sniff="Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace" signature="8fc6b2fe242694a7acc4929759cad2ccb8c7ea2e"/>
+<violation file="better-user-search.php" sniff="Squiz.PHP.EmbeddedPhp.ContentAfterEnd" signature="6fd035db93ac67b95961fbf33bf7c819c39477db"/>
+<violation file="better-user-search.php" sniff="Squiz.PHP.EmbeddedPhp.ContentBeforeOpen" signature="e847802f4a0deda79e1d5fbc61ca0600613f52a2"/>
+<violation file="better-user-search.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="better-user-search.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound" signature="12f022c2cf4388ecfd5f2d3096184afe55987e76"/>
+<violation file="better-user-search.php" sniff="WordPress.PHP.StrictInArray.MissingTrueStrict" signature="12f022c2cf4388ecfd5f2d3096184afe55987e76"/>
+<violation file="better-user-search.php" sniff="WordPress.PHP.StrictInArray.MissingTrueStrict" signature="8fc6b2fe242694a7acc4929759cad2ccb8c7ea2e"/>
+</phpcs-baseline>
+

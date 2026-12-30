@@ -8,7 +8,7 @@
  * Version:                 2.2.0
  * Author:                  Gabriel Kanev
  * Author URI:              https://gkanev.com
- * License:                 MIT
+ * License:                 GPL v2 or later
  * Requires at least:       6.8
  * Requires PHP:            8.2
  * WC requires at least:    3.1
@@ -53,7 +53,7 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 			// Check to see if an instance already exists
 			if ( is_null( self::$instance ) ) {
 				// Create a new instance
-				self::$instance = new self;
+				self::$instance = new self();
 			}
 
 			// Return the instance
@@ -174,7 +174,7 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 							<th scope="row"><?php esc_html_e( 'Searchable Meta Fields', 'better-user-search' ); ?></th>
 							<td>
 								<select data-placeholder="<?php esc_attr_e( 'Choose some meta fields...', 'better-user-search' ); ?>" name="bu_search_meta_keys[]" multiple class="chosen-select">
-									<?php foreach ( $all_meta_keys as $meta_key ): ?><option<?php selected( in_array( $meta_key, $meta_keys ), true ); ?>><?php echo esc_html( $meta_key ); ?></option><?php endforeach ?>
+									<?php foreach ( $all_meta_keys as $meta_key ) : ?><option<?php selected( in_array( $meta_key, $meta_keys ), true ); ?>><?php echo esc_html( $meta_key ); ?></option><?php endforeach ?>
 								</select>
 								<p><a class="chosen-select-all button" href="#"><?php esc_html_e( 'Select all', 'better-user-search' ); ?></a> <a class="chosen-select-none button" href="#"><?php esc_html_e( 'Select none', 'better-user-search' ); ?></a></p>
 								<p class="description"><?php
@@ -259,19 +259,30 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 			$like = '%' . $wpdb->esc_like( $term ) . '%';
 
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$ids = $wpdb->get_col( $wpdb->prepare(
-				"SELECT ID FROM {$wpdb->users} WHERE user_login LIKE %s OR user_nicename LIKE %s OR user_email LIKE %s OR user_url LIKE %s OR display_name LIKE %s",
-				$like, $like, $like, $like, $like
-			) );
+			$ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT ID FROM {$wpdb->users} WHERE user_login LIKE %s OR user_nicename LIKE %s OR user_email LIKE %s OR user_url LIKE %s OR display_name LIKE %s",
+					$like,
+					$like,
+					$like,
+					$like,
+					$like
+				)
+			);
 
 			$meta_keys = $this->get_meta_keys();
 			if ( $meta_keys ) {
 				$placeholders = implode( ',', array_fill( 0, count( $meta_keys ), '%s' ) );
 				// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-				$ids = array_merge( $ids, $wpdb->get_col( $wpdb->prepare(
-					"SELECT DISTINCT user_id FROM {$wpdb->usermeta} WHERE meta_key IN ({$placeholders}) AND meta_value LIKE %s",
-					array_merge( $meta_keys, array( $like ) )
-				) ) );
+				$ids = array_merge(
+					$ids,
+					$wpdb->get_col(
+						$wpdb->prepare(
+							"SELECT DISTINCT user_id FROM {$wpdb->usermeta} WHERE meta_key IN ({$placeholders}) AND meta_value LIKE %s",
+							array_merge( $meta_keys, array( $like ) )
+						)
+					)
+				);
 				// phpcs:enable
 			}
 
@@ -322,28 +333,31 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 
 			// WooCommerce defaults
 			if ( $this->plugin_active( 'wc' ) ) {
-				$meta_keys = array_merge( $meta_keys, array(
-					'billing_address_1',
-					'billing_address_2',
-					'billing_city',
-					'billing_company',
-					'billing_country',
-					'billing_email',
-					'billing_first_name',
-					'billing_last_name',
-					'billing_phone',
-					'billing_postcode',
-					'billing_state',
-					'shipping_address_1',
-					'shipping_address_2',
-					'shipping_city',
-					'shipping_company',
-					'shipping_country',
-					'shipping_first_name',
-					'shipping_last_name',
-					'shipping_postcode',
-					'shipping_state',
-				) );
+				$meta_keys = array_merge(
+					$meta_keys,
+					array(
+						'billing_address_1',
+						'billing_address_2',
+						'billing_city',
+						'billing_company',
+						'billing_country',
+						'billing_email',
+						'billing_first_name',
+						'billing_last_name',
+						'billing_phone',
+						'billing_postcode',
+						'billing_state',
+						'shipping_address_1',
+						'shipping_address_2',
+						'shipping_city',
+						'shipping_company',
+						'shipping_country',
+						'shipping_first_name',
+						'shipping_last_name',
+						'shipping_postcode',
+						'shipping_state',
+					)
+				);
 			}
 
 			// Return the default meta keys
@@ -371,13 +385,15 @@ if ( ! class_exists( 'Better_User_Search' ) ) {
 
 			// Query for all meta keys from the user meta table
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			return $wpdb->get_col( "
+			return $wpdb->get_col(
+				"
 				SELECT DISTINCT meta_key
 				FROM {$wpdb->usermeta}
 				WHERE meta_key IS NOT NULL
 				AND meta_key != ''
 				ORDER BY meta_key;
-			" );
+			"
+			);
 		}
 
 		// Function to detect if a specific plugin is active

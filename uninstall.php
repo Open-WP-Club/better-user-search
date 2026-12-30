@@ -22,6 +22,7 @@ global $wpdb;
 delete_option( 'bu_search_meta_keys' );
 
 // Clean up our MySQL table
-$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}better_user_search_meta_keys" );delete_option( 'bu_search_dropped_table' );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}better_user_search_meta_keys" );
+delete_option( 'bu_search_dropped_table' );
 
 delete_option( 'bu_search_keep_data' );
